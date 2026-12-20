@@ -74,6 +74,55 @@
   overflow-wrap: anywhere;
 }
 
+.users-count-row {
+  align-items: center;
+}
+
+.users-count-row>div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-users-modal {
+  width: min(1000px, 100%);
+}
+
+.admin-users-table-wrap {
+  max-height: 55vh;
+  margin: 14px 0;
+}
+
+.admin-users-table-wrap td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+.user-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.user-status.active {
+  color: #a7f3c1;
+  background: #14532d66;
+}
+
+.user-status.suspended {
+  color: #fecaca;
+  background: #7f1d1d66;
+}
+
+.admin-users-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 @media (min-width: 640px) {
   .modal-back {
     align-items: center;

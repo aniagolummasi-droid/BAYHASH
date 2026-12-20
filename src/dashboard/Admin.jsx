@@ -23,6 +23,12 @@ export default function Admin() {
   const [rejectingWithdrawal, setRejectingWithdrawal] = useState(null);
   const [rejectionReason, setRejectionReason] = useState('');
   const [busyWithdrawal, setBusyWithdrawal] = useState(false);
+  const [usersOpen, setUsersOpen] = useState(false);
+  const [users, setUsers] = useState([]);
+  const [usersPage, setUsersPage] = useState(1);
+  const [usersTotalPages, setUsersTotalPages] = useState(1);
+  const [usersLoading, setUsersLoading] = useState(false);
+  const [usersError, setUsersError] = useState('');
 
   useEffect(() => {
     if (!token || user?.role !== 'ADMIN') { navigate('/login'); return; }
@@ -74,6 +80,21 @@ export default function Admin() {
       setNotice(error.response?.data?.message || 'Could not review withdrawal');
     } finally {
       setBusyWithdrawal(false);
+    }
+  }
+
+  async function loadUsers(page = 1) {
+    setUsersLoading(true);
+    setUsersError('');
+    try {
+      const response = await api.get('/admin/users', { params: { page, limit: 25 } });
+      setUsers(response.data.users);
+      setUsersPage(response.data.page);
+      setUsersTotalPages(Math.max(response.data.totalPages, 1));
+    } catch (error) {
+      setUsersError(error.response?.data?.message || 'Unable to load registered users');
+    } finally {
+      setUsersLoading(false);
     }
   }
 
@@ -150,8 +171,30 @@ export default function Admin() {
           <form className="admin-form" onSubmit={create}>{[['name', 'Name', 'text'], ['minAmount', 'Minimum', 'number'], ['maxAmount', 'Maximum', 'number'], ['roiPercent', 'Stated rate %', 'number'], ['durationHours', 'Duration hours', 'number'], ['payoutIntervalHours', 'Payout interval hours', 'number']].map(([name, placeholder, type]) => <input key={name} name={name} placeholder={placeholder} type={type} required />)}<button className="btn gold">Create</button></form>
         </section>
 
-        <section className="dash-panel"><h2>Registered users</h2><div className="active-row"><span>Total user accounts</span><strong>{registeredUsers.toLocaleString()}</strong></div></section>
+        <section className="dash-panel">
+          <h2>Registered users</h2>
+          <div className="active-row users-count-row"><div><span>Total user accounts</span><strong>{registeredUsers.toLocaleString()}</strong></div><button className="btn outline small" onClick={() => { setUsersOpen(true); loadUsers(1); }}>View all users</button></div>
+        </section>
       </main>
+
+      {usersOpen && <div className="modal-back" onClick={() => setUsersOpen(false)}>
+        <section className="modal admin-users-modal" role="dialog" aria-modal="true" aria-labelledby="adminUsersTitle" onClick={(event) => event.stopPropagation()}>
+          <button type="button" className="close" aria-label="Close users list" onClick={() => setUsersOpen(false)}>×</button>
+          <div className="eyebrow">ACCOUNT DIRECTORY</div>
+          <h2 id="adminUsersTitle">Registered users</h2>
+          {usersError && <p className="error" role="alert">{usersError}</p>}
+          <div className="table-scroll admin-users-table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th></tr></thead>
+            <tbody>{users.map((account) => <tr key={account._id}>
+              <td>{account.name || '—'}</td><td>{account.email}</td><td>{account.role}</td>
+              <td><span className={`user-status ${account.isActive ? 'active' : 'suspended'}`}>{account.isActive ? 'Active' : 'Suspended'}</span></td>
+              <td>{new Date(account.createdAt).toLocaleString()}</td>
+            </tr>)}</tbody>
+          </table></div>
+          {usersLoading && <p className="muted" role="status">Loading users…</p>}
+          {!usersLoading && !usersError && users.length === 0 && <p className="muted">No registered users found.</p>}
+          <div className="admin-users-pagination"><span className="muted">Page {usersPage} of {usersTotalPages}</span><div><button className="btn outline small" disabled={usersLoading || usersPage <= 1} onClick={() => loadUsers(usersPage - 1)}>Previous</button>{' '}<button className="btn outline small" disabled={usersLoading || usersPage >= usersTotalPages} onClick={() => loadUsers(usersPage + 1)}>Next</button></div></div>
+        </section>
+      </div>}
 
       {rejectingWithdrawal && <div className="modal-back" onClick={() => { if (!busyWithdrawal) setRejectingWithdrawal(null); }}>
         <form className="modal admin-reject-modal" onSubmit={(event) => { event.preventDefault(); reviewWithdrawal(rejectingWithdrawal._id, 'reject', rejectionReason); }} onClick={(event) => event.stopPropagation()}>
