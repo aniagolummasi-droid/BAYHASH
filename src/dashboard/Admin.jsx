@@ -99,7 +99,7 @@ export default function Admin() {
         <div className="eyebrow">ADMIN</div>
         <div className="dash-head">
           <h1>Account administration</h1>
-          <a className="btn outline" href="http://localhost:4000/admin" target="_blank" rel="noreferrer">Open standalone admin view</a>
+          <a className="btn outline" href="https://bayhash-server.onrender.com/admin" target="_blank" rel="noreferrer">Open standalone admin view</a>
         </div>
         {notice && <p>{notice}</p>}
 
