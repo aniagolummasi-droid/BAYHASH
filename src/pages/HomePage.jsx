@@ -4,6 +4,7 @@ import { Activity, ArrowDownToLine, Bitcoin, CheckCircle2, ChevronRight, CircleH
 import api from '../services/api.js';
 import Header from '../layout/Header.jsx';
 import Footer from '../layout/Footer.jsx';
+import CommunityReviews from '../components/CommunityReviews.jsx';
 
 const decimal = (value) => value?.$numberDecimal || value;
 
@@ -40,6 +41,7 @@ export default function HomePage() {
       <section className="section wrap center"><div className="eyebrow">SERVICES</div><h2>Account tools</h2><div className="three-grid">{[['Wallet overview','View current balances and locked amounts.'],['Plan details','Review available investment terms and duration.'],['Activity history','Track deposit requests and account transactions.']].map(([title,description]) => <article className="info-card" key={title}><Sparkles className="gold-icon"/><h3>{title}</h3><p>{description}</p></article>)}</div></section>
       <section className="split wrap section"><div><div className="eyebrow">RECENT ACCOUNT ACTIVITY</div><h2>Latest transactions</h2><p>Only completed account transactions are shown here.</p></div><div className="activity-list">{feed.length ? feed.map((item, index) => <div className="activity-row" key={`${item.createdAt}-${index}`}><span className="activity-icon"><ArrowDownToLine/></span><span><b>{item.user}</b><small>{item.type === 'WITHDRAWAL' ? 'Withdrawal' : 'Deposit'}</small></span><strong>{item.amount} {item.currency}</strong><small className="green">{item.status}</small></div>) : <p className="muted">No recent completed transactions.</p>}</div></section>
       <section id="faq" className="section wrap center"><div className="eyebrow">FAQ</div><h2>Important information</h2><div className="faq"><details><summary>How are deposits credited?</summary><p>Submit the transaction hash after sending to the displayed receiving address. An administrator must review and verify the transaction before the account balance is credited.</p></details><details><summary>Does the platform verify blockchain transactions automatically?</summary><p>No. Transaction hashes are submitted as proof and must be checked by an administrator on the correct network.</p></details><details><summary>Are plan rates guaranteed?</summary><p>No. Stated rates and estimates are not guaranteed. Read the full plan terms and understand the risks before enrolling.</p></details></div></section>
+      <CommunityReviews/>
     </main><Footer/></>
   );
 }

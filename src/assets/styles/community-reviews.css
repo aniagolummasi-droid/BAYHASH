@@ -1,0 +1,126 @@
+.community-reviews-heading {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.community-reviews-heading h2 {
+  font: 600 clamp(28px, 3.4vw, 38px)/1.15 'Space Grotesk';
+  margin: 8px 0 12px;
+}
+
+.community-reviews-heading p {
+  margin: 0 auto;
+}
+
+.community-reviews-panel {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 340px;
+  overflow: hidden;
+  border: 1px solid #30383a;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #121718, #0d1112);
+}
+
+.community-photo {
+  position: relative;
+  min-height: 340px;
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 30% 25%, #facc1533, transparent 45%), #151a1b;
+}
+
+.community-photo::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, #080b0de8);
+  content: '';
+}
+
+.community-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  display: block;
+  object-fit: cover;
+}
+
+.community-photo figcaption {
+  position: absolute;
+  z-index: 1;
+  right: 18px;
+  bottom: 16px;
+  left: 18px;
+  color: #e1e4df;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.community-review-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(24px, 5vw, 48px);
+}
+
+.community-review-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
+  border: 1px solid #facc1555;
+  border-radius: 12px;
+  color: var(--gold);
+  background: #facc1510;
+}
+
+.community-review-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.community-review-empty .eyebrow {
+  margin-bottom: 8px;
+}
+
+.community-review-empty h3 {
+  margin: 0 0 10px;
+  font: 600 22px/1.25 'Space Grotesk';
+}
+
+.community-review-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.community-review-promise {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 20px 0 22px;
+  color: #d7dbd7;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.community-review-promise svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: var(--gold);
+}
+
+@media (max-width: 700px) {
+  .community-reviews-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .community-photo,
+  .community-photo img {
+    min-height: 240px;
+    max-height: 280px;
+  }
+}
