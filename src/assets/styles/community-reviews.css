@@ -13,114 +13,85 @@
   margin: 0 auto;
 }
 
-.community-reviews-panel {
+.community-review-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  min-height: 340px;
-  overflow: hidden;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.community-review-card {
+  min-width: 0;
+  padding: 22px;
   border: 1px solid #30383a;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #121718, #0d1112);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #121718, #0e1214);
 }
 
-.community-photo {
-  position: relative;
-  min-height: 340px;
-  margin: 0;
-  overflow: hidden;
-  background: radial-gradient(circle at 30% 25%, #facc1533, transparent 45%), #151a1b;
+.community-review-card-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 
-.community-photo::after {
-  position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(transparent, #080b0de8);
-  content: '';
-}
-
-.community-photo img {
-  width: 100%;
-  height: 100%;
-  min-height: 340px;
-  display: block;
+.community-review-card-top img {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+  border: 2px solid #facc1555;
+  border-radius: 50%;
   object-fit: cover;
 }
 
-.community-photo figcaption {
-  position: absolute;
-  z-index: 1;
-  right: 18px;
-  bottom: 16px;
-  left: 18px;
-  color: #e1e4df;
-  font-size: 10px;
-  line-height: 1.5;
+.community-review-card-top div {
+  min-width: 0;
+  flex: 1;
 }
 
-.community-review-empty {
+.community-review-card-top h3 {
+  margin: 0 0 4px;
+  font: 600 15px 'Space Grotesk';
+}
+
+.community-review-card-top span {
+  color: #aeb5b2;
+  font-size: 11px;
+}
+
+.community-quote-mark {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  color: var(--gold);
+}
+
+.community-review-card blockquote {
+  margin: 18px 0 0;
+  color: #d7dbd7;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.community-review-disclaimer {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(24px, 5vw, 48px);
+  gap: 8px;
+  max-width: 820px;
+  margin: 20px auto 0 !important;
+  color: #9aa2a3 !important;
+  font-size: 11px !important;
+  text-align: center;
 }
 
-.community-review-icon {
-  width: 46px;
-  height: 46px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 22px;
-  border: 1px solid #facc1555;
-  border-radius: 12px;
-  color: var(--gold);
-  background: #facc1510;
-}
-
-.community-review-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.community-review-empty .eyebrow {
-  margin-bottom: 8px;
-}
-
-.community-review-empty h3 {
-  margin: 0 0 10px;
-  font: 600 22px/1.25 'Space Grotesk';
-}
-
-.community-review-empty p {
-  margin: 0;
-  font-size: 13px;
-}
-
-.community-review-promise {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  margin: 20px 0 22px;
-  color: #d7dbd7;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.community-review-promise svg {
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+.community-review-disclaimer svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
   color: var(--gold);
 }
 
 @media (max-width: 700px) {
-  .community-reviews-panel {
+  .community-review-grid {
     grid-template-columns: 1fr;
-  }
-
-  .community-photo,
-  .community-photo img {
-    min-height: 240px;
-    max-height: 280px;
   }
 }
